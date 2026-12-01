@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Natty & Panos Advent</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16422c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath fill='%23c8243b' d='M12 21.5 10.3 20C4.2 14.5 0 10.8 0 6.3 0 2.7 2.8 0 6.4 0c2 0 4 .9 5.6 2.4C13.6.9 15.6 0 17.6 0 21.2 0 24 2.7 24 6.3c0 4.5-4.2 8.2-10.3 13.7z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: tender and cosy, a couple's December
+   IDEA a printed card advent calendar whose picture is their living room, and you can step inside it
+   PICTURE the living room at night: fireplace under the TV, tree, coffee bar, beagle asleep, the two of them on the sofa
+   COLOUR pine green ground, wine walls lit by fire, tree, lamp and TV glow, berry red, snow white, gold for today
+   TYPE Fredoka (rounded display and text) + Caveat for the handwritten notes and narration
+   LAYOUT laptop: names and countdown across the top, view switch, card left, candy-stripe letter right; phone: stacked, card 4 doors wide */
+:root{color-scheme:dark;--bg:#16422c;--snow:#fffaf6;--berry:#c8243b;--gold:#f5c451;--wine:#4a1420;--paper:#fffaf6;--mute:rgba(255,250,246,.8)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--snow);font:16px/1.55 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;margin-bottom:clamp(18px,3vw,28px)}
+h1{font:700 clamp(38px,6vw,56px)/1.05 Fredoka,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+.sub{margin:8px 0 0;font-size:17px;color:var(--mute);max-width:34em}
+.count{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.count b{font:700 clamp(48px,8vw,80px)/1 Fredoka,sans-serif;color:var(--gold);letter-spacing:-.03em}
+.count span{font:700 26px/1.05 Caveat,cursive}
+.stage{display:grid;gap:24px}
+@media(min-width:1080px){.stage{grid-template-columns:minmax(0,1fr) clamp(280px,26vw,340px)}.panel{margin-top:66px}}
+
+/* view switch */
+.tabs{display:inline-flex;gap:4px;padding:4px;margin:0 0 12px;border-radius:999px;background:rgba(255,250,246,.08);border:1px solid rgba(255,250,246,.2)}
+.tabs button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:none;color:var(--snow);font:500 16px/1 Fredoka,sans-serif;cursor:pointer}
+.tabs button:hover{background:rgba(255,250,246,.1)}
+.tabs button[aria-selected="true"]{background:var(--snow);color:var(--wine)}
+.tabs button:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* the card: the living room behind, the doors in front */
+.cal{position:relative;padding:clamp(8px,1.4vw,16px);border:6px solid var(--snow);border-radius:20px;background:#5e1f30;box-shadow:0 0 0 2px #0e2e1e}
+#roomHost{position:absolute;inset:0;border-radius:14px;overflow:hidden}
+#roomHost svg{display:block;width:100%;height:100%}
+.cal:not(.mode-room) #roomHost{pointer-events:none}
+.doors{position:relative;z-index:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1vw,12px)}
+.mode-room .doors{pointer-events:none}
+@media(max-width:599px){.doors{grid-template-columns:repeat(4,minmax(0,1fr))}.cal{border-width:4px;border-radius:14px}#roomHost{border-radius:10px}.count span{font-size:22px}}
+.cell{position:relative;aspect-ratio:1/1.12;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;perspective:700px;container-type:inline-size;-webkit-tap-highlight-color:transparent;transition:opacity .35s ease,transform .35s ease;transition-delay:calc(var(--k,0) * 12ms)}
+.mode-room .cell{opacity:0;transform:scale(.9)}
+.cell:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.inside,.face,.back{position:absolute;inset:0;border-radius:8px}
+.arch .inside,.arch .face,.arch .back{border-radius:50% 50% 8px 8px/28% 28% 8px 8px}
+.inside{background:#fbeee6;box-shadow:inset 0 3px 8px rgba(74,20,32,.35);display:grid;place-content:center;justify-items:center;gap:2px;color:var(--berry)}
+.inside svg{width:max(20px,32cqi);height:auto}
+.inside b{font:700 max(18px,22cqi)/1 Caveat,cursive;color:var(--wine)}
+.shown .inside{box-shadow:inset 0 3px 8px rgba(74,20,32,.35),inset 0 0 0 3px var(--gold)}
+.door{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1.25,.5,1)}
+.face,.back{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face{border:1.5px dashed rgba(255,250,246,.6);box-shadow:inset 0 0 0 1px rgba(22,4,12,.2);background-image:var(--scene,none);background-size:var(--sw) var(--sh);background-position:var(--x,0) var(--y,0);background-repeat:no-repeat;background-origin:border-box}
+.back{transform:rotateY(180deg);background:#efd9c9 repeating-linear-gradient(90deg,transparent 0 6px,rgba(122,59,42,.08) 6px 7px);box-shadow:inset 0 0 0 2px #e2c4b1}
+.tag{position:absolute;left:7%;top:6%;display:grid;place-items:center;width:max(26px,25cqi);aspect-ratio:1;border-radius:50%;background:var(--snow);color:var(--berry);font-weight:700;font-size:max(13px,11.5cqi);line-height:1;box-shadow:0 2px 4px rgba(22,4,12,.35)}
+.arch .tag{left:50%;top:13%;transform:translateX(-50%)}
+.today .tag{background:var(--gold);color:var(--wine);box-shadow:0 0 0 2px var(--snow),0 0 0 4px var(--gold)}
+.cell[data-d="24"] .tag{left:4%;top:3%;width:max(38px,38cqi);border-radius:0;background:var(--gold);color:var(--wine);box-shadow:none;padding-top:9%;font-size:max(12px,10.5cqi);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.cell.arch[data-d="24"] .tag{left:50%;top:8%}
+.ready:hover .door,.ready:focus-visible .door{transform:rotateY(-16deg)}
+.open{z-index:2}
+.open .door{transform:rotateY(-112deg)}
+.shake .door{animation:rattle .45s}
+@keyframes rattle{20%{transform:rotateY(-7deg)}40%{transform:rotateY(0)}60%{transform:rotateY(-4deg)}80%{transform:rotateY(0)}}
+.boot .door,.boot .cell{transition:none}
+
+/* living room controls */
+.roombar{margin-top:14px}
+.say{margin:0 0 10px;font:700 23px/1.2 Caveat,cursive;min-height:1.2em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,250,246,.28);background:rgba(255,250,246,.08);color:var(--snow);font:500 15px/1 Fredoka,sans-serif;cursor:pointer;white-space:nowrap}
+.chip:hover{background:rgba(255,250,246,.16)}
+.chip:active{transform:translateY(1px)}
+.chip[aria-disabled="true"]{opacity:.65;cursor:progress}
+.meter{display:inline-flex;gap:3px}
+.meter i{width:5px;height:14px;border-radius:2px;background:rgba(255,250,246,.22)}
+.meter i.on{background:linear-gradient(#ffd36b,#f07a24)}
+
+/* living room: what each tap changes */
+.mode-room #room [data-act]{cursor:pointer}
+#room .hint{stroke:var(--snow);stroke-width:2.5;stroke-dasharray:5 7;transition:opacity .4s}
+.hinting #room .hint{opacity:.8;animation:ring 1.6s ease-in-out infinite}
+@keyframes ring{50%{stroke-dashoffset:12;opacity:.3}}
+#room #fireGlow,#room #warmth,#room #embers,#room .log,#room #dark,#room #lampGlow,#room #lampCone,#room #treeGlow,#room #starGlow,#room #tvGlow,#room #tvOff,#room #xmasBits,#room .bglow{transition:opacity .7s}
+#room #flames{transform-box:fill-box;transform-origin:50% 100%;transition:transform .7s ease}
+#room .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick .9s ease-in-out infinite alternate}
+#room .fl2{animation-duration:.75s;animation-delay:-.2s}
+#room .fl3{animation-duration:1.05s;animation-delay:-.5s}
+#room .fl4{animation-duration:.65s}
+#room .fl5{animation-duration:.55s;animation-delay:-.1s}
+@keyframes flick{from{transform:scale(1,1) skewX(0deg)}50%{transform:scale(.94,1.07) skewX(2deg)}to{transform:scale(1.05,.93) skewX(-2deg)}}
+#room .log.drop{animation:drop .5s cubic-bezier(.3,1.4,.6,1)}
+@keyframes drop{from{transform:translateY(-34px) rotate(-10deg);opacity:0}}
+#room .spark{animation:spark 1s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+#room .flake{animation:fall 7s linear infinite;animation-delay:calc(var(--i) * -.32s)}
+@keyframes fall{from{transform:translateY(-120px)}to{transform:translateY(120px)}}
+#room .bulb{transition:fill .4s}
+#room.lights-twinkle .bulb,#room.lights-twinkle .bglow{animation:twinkle 1.3s ease-in-out infinite;animation-delay:calc(var(--i) * -.19s)}
+@keyframes twinkle{50%{opacity:.2}}
+#room.lights-colour .b0{fill:#ff6b6b}
+#room.lights-colour .b1{fill:#6bc5ff}
+#room.lights-colour .b2{fill:#8ee08a}
+#room.lights-colour .b3{fill:#ffd36b}
+#room.lights-off .bulb{fill:#5b4a35}
+#room.lights-off .bglow,#room.lights-off #treeGlow,#room.lights-off #starGlow{opacity:0}
+#room.lights-off #star{fill:#a88b3c}
+#room.lamp-off #lampGlow,#room.lamp-off #lampCone{opacity:0}
+#room.lamp-off #lampShade{fill:#b39c7d}
+#room.lamp-off #dark{opacity:.2}
+#room.tv-special #xmasBits,#room.tv-off #tvOff{opacity:1}
+#room.tv-off #tvGlow{opacity:0}
+#room .fill{opacity:1;transform:scaleY(var(--cup,0));transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s ease-out}
+#room.coffee-brewing .fill{transition:transform 3.2s linear}
+#room .stream{transition:opacity .3s}
+#room.coffee-brewing .stream{opacity:1;animation:pour .4s linear infinite}
+@keyframes pour{to{stroke-dashoffset:-10}}
+#room #coffeeLight{transition:fill .3s}
+#room.coffee-brewing #coffeeLight{fill:#ffb347}
+#room.coffee-ready #coffeeLight{fill:#7be08f}
+#room #needle{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1s}
+#room.coffee-brewing #needle{transform:rotate(70deg)}
+#room #steam{transition:opacity .6s}
+#room.coffee-ready #steam{opacity:1}
+#room .wisp{animation:wisp 2.4s ease-in-out infinite}
+#room .w2{animation-delay:-1.2s}
+@keyframes wisp{0%{transform:translateY(4px);opacity:0}40%{opacity:.8}100%{transform:translateY(-10px);opacity:0}}
+#room #dogHead{transform-box:fill-box;transform-origin:85% 70%;transition:transform .45s ease}
+#room.dog-awake #dogHead{transform:rotate(-16deg)}
+#room #eyeClosed,#room #eyeOpen,#room #zzz,#room #tailSleep,#room #tailUp{transition:opacity .25s}
+#room.dog-awake #eyeClosed,#room.dog-awake #zzz,#room.dog-awake #tailSleep{opacity:0}
+#room.dog-awake #eyeOpen,#room.dog-awake #tailUp{opacity:1}
+#room #tailUp{transform-box:fill-box;transform-origin:0% 100%}
+#room.dog-awake #tailUp{animation:wag .22s ease-in-out infinite alternate}
+@keyframes wag{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+#room #zzz{animation:doze 3s ease-in-out infinite}
+@keyframes doze{50%{opacity:.35}}
+#room #dogHeart,#room #loveHeart{transform-box:fill-box;transform-origin:center}
+#room.dog-awake #dogHeart,#room.love #loveHeart{animation:pop 1.6s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translateY(6px) scale(.6)}25%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-22px)}}
+
+/* the letter */
+.panel{display:flex;padding:10px;border-radius:20px;background:repeating-linear-gradient(-45deg,var(--berry) 0 12px,var(--snow) 12px 24px)}
+.paper{flex:1;display:flex;flex-direction:column;gap:18px;padding:clamp(20px,2.4vw,28px);border-radius:12px;background:var(--paper);color:var(--wine)}
+#letter{display:flex;flex-direction:column;gap:10px}
+.when{margin:0;font-weight:500;font-size:15px;color:var(--berry)}
+.paper h2{margin:0;font:600 clamp(28px,3vw,34px)/1.05 Fredoka,sans-serif;letter-spacing:-.02em}
+.note{margin:0;font:500 27px/1.25 Caveat,cursive;max-width:30em}
+.sign{margin:0;font:700 26px/1 Caveat,cursive;color:var(--berry)}
+.gift{width:64px;height:64px}
+.fresh{animation:rise .5s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.prog{margin-top:auto;padding-top:16px;border-top:2px dotted #f0c6cf}
+.dots{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;max-width:300px}
+.dots i{aspect-ratio:1;border-radius:50%;border:2px solid #e8b5c0}
+.dots i.on{background:var(--berry);border-color:var(--berry)}
+.dots i.now{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.prog p{margin:8px 0 0;font-size:15px;color:#7a3a48}
+.foot{margin:20px 0 0;font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.door,.cell{transition:none}.shake .door,.fresh{animation:none}#room *{animation:none!important}}
+</style>
+</head>
+<body>
+
+<main class="band"><div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Natty &amp; Panos</h1>
+      <p class="sub">Twenty-four little doors, one for each day until Christmas Eve, and a living room to warm up in between.</p>
+    </div>
+    <div class="count"><b id="sleeps">24</b><span id="sleepsLabel">sleeps till<br>Christmas</span></div>
+  </header>
+  <section class="stage">
+    <div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Choose a view">
+        <button type="button" role="tab" id="tabCalendar" aria-selected="true" aria-controls="card">Calendar</button>
+        <button type="button" role="tab" id="tabRoom" aria-selected="false" aria-controls="card" tabindex="-1">Living room</button>
+      </div>
+      <div class="cal boot" id="card" role="tabpanel" aria-labelledby="tabCalendar">
+        <div id="roomHost"></div>
+        <div class="doors" id="doors" role="group" aria-label="Advent calendar doors"></div>
+      </div>
+      <div class="roombar" id="roomControls" hidden>
+        <p class="say" id="say" aria-live="polite">Tap anything cosy: the fire, the coffee machine, the tree, the lamp, the TV or the beagle.</p>
+        <div class="chips">
+          <button type="button" class="chip" data-act="fire">Add a log <span class="meter" data-meter role="img"></span></button>
+          <button type="button" class="chip" data-act="coffee"><span data-label="coffee">Brew coffee</span></button>
+          <button type="button" class="chip" data-act="lights"><span data-label="lights">Lights: warm</span></button>
+          <button type="button" class="chip" data-act="lamp"><span data-label="lamp">Lamp: on</span></button>
+          <button type="button" class="chip" data-act="tv"><span data-label="tv">Change channel</span></button>
+          <button type="button" class="chip" data-act="dog">Pet the beagle</button>
+        </div>
+      </div>
+    </div>
+    <aside class="panel" id="panel">
+      <div class="paper">
+        <div id="letter" aria-live="polite"></div>
+        <div class="prog"><div class="dots" id="dots"></div><p id="progText"></p></div>
+      </div>
+    </aside>
+  </section>
+  <p class="foot">A new door unlocks at midnight every day in December. Doors you open, and how you like the room, are remembered on this device.</p>
+</div></main>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
