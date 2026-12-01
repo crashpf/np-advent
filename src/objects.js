@@ -73,7 +73,7 @@ export function defs(L) {
     '<clipPath id="glass"><rect x="-55" y="-208" width="110" height="204"/></clipPath>' +
     '<clipPath id="screenclip"><rect x="-73" y="-251" width="146" height="86"/></clipPath>' +
     '<clipPath id="blanket"><path d="M-13 -96Q-13 -134 19 -137H55Q89 -134 93 -96Z"/></clipPath>' +
-    '<clipPath id="dogclip"><ellipse cx="8" cy="-18" rx="38" ry="16"/></clipPath>' +
+    `<clipPath id="dogclip"><path d="${DOG_BODY}"/></clipPath>` +
     '</defs>'
   );
 }
@@ -380,7 +380,6 @@ export function sofaAndCouple() {
     `<g transform="rotate(-14 27 -166)"><path d="M3 -164Q-1 -132 9 -110H45Q55 -132 51 -164Z" fill="${her.hair}"/><ellipse cx="27" cy="-170" rx="24" ry="26" fill="${her.hair}"/>` +
     '<path d="M19 -154Q16 -130 22 -112M33 -154Q36 -130 31 -110" stroke="#000" stroke-opacity=".18" stroke-width="1.5" fill="none"/><path d="M10 -188Q27 -202 44 -188" stroke="#cfe2ff" stroke-opacity=".35" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
     `<path d="M27 -174l-10-6v12zM27 -174l10-6v12z" fill="${BERRY}"/><circle cx="27" cy="-174" r="2.6" fill="#9c1d30"/></g>` +
-    `<path d="M9 -132Q47 -146 83 -126" stroke="${him.sweater}" stroke-width="13" fill="none" stroke-linecap="round"/><ellipse cx="86" cy="-124" rx="7" ry="5.5" fill="${skin}"/>` +
     `<g transform="translate(-8 -238) scale(.8)"><path id="loveHeart" d="${HEART}" fill="${BERRY}" opacity="0"/></g>` +
     hint(-4, -176, 70) +
     '</g>' +
@@ -392,19 +391,39 @@ export function sofaAndCouple() {
   );
 }
 
-/** The beagle, curled up asleep in its bed. Waking parts start hidden. */
+/** Outline of the beagle's body lying curled on its side, nose to the left. */
+const DOG_BODY = 'M-22 -10C-24 -28 0 -38 22 -38C40 -37 51 -26 49 -13C47 -2 30 3 10 3C-6 3 -20 0 -22 -10Z';
+
+/** The beagle asleep in its bed: tricolour coat, long ears, chin on its paws. Waking parts start hidden. */
 export function dogBed() {
+  const tan = '#c27a3e';
+  const tanDark = '#9c5a26';
+  const white = '#f8f2e9';
+  const shade = '#e2d5c4';
   return (
     '<g data-act="dog"><ellipse cx="0" cy="0" rx="68" ry="22" fill="#7d1b2e"/><ellipse cx="0" cy="-6" rx="54" ry="15" fill="#e8cbc2"/>' +
-    '<ellipse cx="-44" cy="-3" rx="8" ry="3.5" fill="#fbf5ee"/><ellipse cx="-32" cy="-1" rx="8" ry="3.5" fill="#fbf5ee"/>' +
-    `<g id="tailUp" opacity="0"><path d="M44 -26Q52 -44 48 -58" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="48" cy="-58" r="4" fill="#fbf5ee"/></g>` +
-    `<ellipse cx="8" cy="-18" rx="38" ry="16" fill="#fbf5ee"/><g clip-path="url(#dogclip)"><ellipse cx="14" cy="-29" rx="30" ry="11" fill="${INK}"/><ellipse cx="41" cy="-18" rx="12" ry="11" fill="#c47a3a"/></g>` +
-    '<path d="M30 -12q6 4 12 2" stroke="#e0d2c2" stroke-width="2" fill="none"/>' +
-    `<g id="tailSleep"><path d="M44 -24Q66 -34 60 -16Q54 0 32 0" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="32" cy="0" r="3.8" fill="#fbf5ee"/></g>` +
-    '<g transform="rotate(-8 -30 -14)"><g id="dogHead"><ellipse cx="-28" cy="-15" rx="17" ry="12" fill="#c47a3a"/><ellipse cx="-42" cy="-10" rx="10" ry="7" fill="#fbf5ee"/>' +
-    `<path d="M-34 -25Q-30 -17 -39 -12" stroke="#fbf5ee" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="-51" cy="-12" rx="3.2" ry="2.5" fill="${INK}"/>` +
-    `<path id="eyeClosed" d="M-35 -19q4 3 8 0" stroke="${INK}" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle id="eyeOpen" cx="-31" cy="-19" r="2.2" fill="${INK}" opacity="0"/>` +
-    '<path d="M-22 -23Q-6 -21 -8 -3Q-16 6 -24 -4Q-22 -13 -22 -23Z" fill="#9c5a26"/></g></g>' +
+    '<ellipse cx="4" cy="2" rx="52" ry="6" fill="#000" opacity=".13"/>' +
+    `<path d="M-4 -9H-46Q-51 -9 -51 -5Q-51 -1 -46 -1H-4Z" fill="${white}"/><path d="M0 -4H-42Q-47 -4 -47 0Q-47 4 -42 4H0Z" fill="${white}"/>` +
+    `<path d="M-46 -5h-2.5M-42 0h-2.5" stroke="${shade}" stroke-width="1.2" stroke-linecap="round"/>` +
+    `<g id="tailUp" opacity="0"><path d="M44 -26Q57 -40 51 -56" stroke="${tan}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M52.5 -50Q53 -54 51 -57" stroke="${white}" stroke-width="5.5" fill="none" stroke-linecap="round"/></g>` +
+    `<path d="${DOG_BODY}" fill="${white}"/>` +
+    '<g clip-path="url(#dogclip)">' +
+    `<path d="M-24 -18C-14 -31 10 -41 30 -39C45 -37 53 -26 51 -12L40 -9C31 -19 10 -21 -18 -9Z" fill="${tan}"/>` +
+    `<path d="M-8 -27C2 -37 23 -41 37 -35C45 -31 47 -25 45 -20C35 -26 14 -29 -4 -22Z" fill="${INK}"/>` +
+    `<ellipse cx="37" cy="-12" rx="14" ry="10.5" fill="${tan}"/><path d="M25 -7Q35 -1 47 -8" stroke="${tanDark}" stroke-width="1.5" fill="none" opacity=".55"/>` +
+    `<path d="M-22 -4C-6 2 26 4 50 -6V5H-22Z" fill="${shade}"/></g>` +
+    `<ellipse cx="27" cy="0.5" rx="9" ry="3.2" fill="${white}"/>` +
+    `<g id="tailSleep"><path d="M47 -17Q61 -8 51 1Q41 7 11 6" stroke="${tan}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M16 6.5Q12 6.6 8 6" stroke="${white}" stroke-width="5.5" fill="none" stroke-linecap="round"/></g>` +
+    '<g transform="rotate(-4 -30 -10)"><g id="dogHead">' +
+    `<ellipse cx="-29" cy="-17" rx="15" ry="11.5" fill="${tan}"/><path d="M-40 -27Q-30 -31 -20 -27" stroke="${tanDark}" stroke-width="2" fill="none" opacity=".4"/>` +
+    `<path d="M-37 -20C-46 -20 -57 -16 -57 -11C-57 -6 -50 -4 -42 -5C-36 -6 -32 -9 -32 -13Z" fill="${white}"/>` +
+    `<path d="M-35 -18Q-30 -25 -27 -28" stroke="${white}" stroke-width="3.5" fill="none" stroke-linecap="round"/>` +
+    `<ellipse cx="-55.5" cy="-13" rx="3.6" ry="2.8" fill="${INK}"/><circle cx="-56.5" cy="-14" r=".9" fill="#fff" opacity=".6"/>` +
+    `<path d="M-54 -7.5Q-48 -5.5 -42 -6.5" stroke="${shade}" stroke-width="1.2" fill="none" stroke-linecap="round"/>` +
+    `<path id="eyeClosed" d="M-35 -21q3.5 2.5 7 0" stroke="${INK}" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle id="eyeOpen" cx="-31.5" cy="-20.5" r="2.1" fill="${INK}" opacity="0"/>` +
+    `<path d="M-24 -26C-14 -26 -11 -12 -14 -2C-16 4 -25 5 -28 -1C-31 -9 -30 -20 -24 -26Z" fill="${tanDark}"/>` +
+    '<path d="M-23 -22C-19 -14 -19 -6 -23 0" stroke="#7a431b" stroke-width="1.5" fill="none" opacity=".5" stroke-linecap="round"/>' +
+    '</g></g>' +
     '<path d="M-68 0Q0 36 68 0Q0 24 -68 0Z" fill="#7d1b2e"/>' +
     `<path id="zzz" d="M-62 -40h6l-6 7h6M-72 -54h8l-8 9h8M-84 -70h10l-10 11h10" stroke="${SNOW}" stroke-opacity=".8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
     `<g transform="translate(-44 -80) scale(.7)"><path id="dogHeart" d="${HEART}" fill="${BERRY}" opacity="0"/></g>` +
